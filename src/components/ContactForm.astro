@@ -1,0 +1,50 @@
+---
+import { FORMSUBMIT_ENDPOINT } from "../config";
+
+// Where FormSubmit sends visitors whose browser didn't run the JavaScript below.
+const thanksUrl = new URL("/thanks", Astro.site ?? Astro.url).href;
+---
+
+<form id="contact-form" action={FORMSUBMIT_ENDPOINT} method="POST">
+  <label>Name <input type="text" name="name" autocomplete="name" required /></label>
+  <label>Email <input type="email" name="email" autocomplete="email" required /></label>
+  <label>Message <textarea name="message" rows="5" required></textarea></label>
+
+  <input type="hidden" name="_subject" value="New message from the website" />
+  <input type="hidden" name="_redirect" value={thanksUrl} />
+  <!-- Honeypot: bots fill it in, people never see it -->
+  <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <button class="btn" type="submit">Send message</button>
+  <p class="status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  // Progressive enhancement: submit with fetch and show the result inline.
+  const form = document.getElementById("contact-form") as HTMLFormElement;
+  const status = form.querySelector(".status") as HTMLParagraphElement;
+  const button = form.querySelector("button") as HTMLButtonElement;
+  const renderedAt = Date.now();
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    status.className = "status";
+    status.textContent = "Sending…";
+    const data = new FormData(form);
+    data.set("_ts", String(renderedAt)); // FormSubmit's time-to-submit spam check
+    try {
+      const res = await fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } });
+      const json = await res.json();
+      if (!res.ok || !json.ok) throw new Error(json.error?.message ?? "Something went wrong. Please try again.");
+      form.reset();
+      status.className = "status ok";
+      status.textContent = "Thanks! Your message has been sent.";
+    } catch (error) {
+      status.className = "status err";
+      status.textContent = (error as Error).message;
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

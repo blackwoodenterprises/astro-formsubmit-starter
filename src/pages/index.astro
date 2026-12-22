@@ -1,0 +1,46 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { SITE } from "../config";
+
+const services = [
+  { title: "Websites", body: "Fast, accessible marketing sites built with Astro." },
+  { title: "Branding", body: "Logos, colour systems and type that feel like you." },
+  { title: "Care plans", body: "Updates, monitoring and small changes every month." },
+];
+---
+
+<Layout>
+  <section class="hero">
+    <div class="container">
+      <h1>{SITE.tagline}</h1>
+      <p>A static Astro landing page with a working contact form. No server, no PHP, no API keys.</p>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <h2>Services</h2>
+      <p class="lead">Replace this section with your own content.</p>
+      <div class="grid">
+        {services.map((s) => (
+          <div class="card">
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <div>
+        <h2>Contact us</h2>
+        <p class="lead">Tell us about your project and we'll reply within one working day.</p>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+</Layout>
