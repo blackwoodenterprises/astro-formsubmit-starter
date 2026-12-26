@@ -42,7 +42,7 @@ In the form's settings on FormSubmit, add your domain to the **domain allowlist*
 - [Spam protection](https://formsubmit.app/docs/spam-protection) and [control fields](https://formsubmit.app/docs/control-fields) such as `_subject` and `_redirect`
 - [More examples for every framework](https://github.com/blackwoodenterprises/formsubmit-examples)
 
-FormSubmit's free plan includes 1 form and 15 submissions a month with email notifications. [Pricing](https://formsubmit.app/pricing).
+FormSubmit's free plan includes 1 form and 50 submissions a month, with every integration and file uploads. [Pricing](https://formsubmit.app/pricing).
 
 ## License
 
